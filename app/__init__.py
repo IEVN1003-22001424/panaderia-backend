@@ -67,7 +67,6 @@ def create_app():
     db.init_app(app)
 
     jwt.init_app(app)
-
     # ==================================================
     # CONFIGURACIÓN CORS
     # ==================================================
@@ -79,10 +78,25 @@ def create_app():
                 "origins": [
                     "http://localhost:4200",
                     "http://127.0.0.1:4200",
-                    "https://panaderia-el-faro.vercel.app"
+                    "https://panaderia-el-faro.vercel.app",
+                    r"https://panaderia-el-faro-.*\.vercel\.app"
                 ]
             }
-        }
+        },
+        methods=[
+            "GET",
+            "POST",
+            "PUT",
+            "PATCH",
+            "DELETE",
+            "OPTIONS"
+        ],
+        allow_headers=[
+            "Content-Type",
+            "Authorization"
+        ],
+        supports_credentials=False,
+        always_send=True
     )
 
     # ==================================================
