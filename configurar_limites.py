@@ -6,7 +6,7 @@ from getpass import getpass
 import unicodedata
 import requests
 
-BASE = "http://127.0.0.1:5000/api"
+BASE = "http://https://panaderia-backend-8h4o.onrender.com/api"
 # Valores académicos de ejemplo (mínimo, máximo), en unidad del insumo.
 LIMITES = {
     "harina": (15, 60),
